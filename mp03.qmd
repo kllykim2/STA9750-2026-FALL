@@ -2323,7 +2323,7 @@ TOP_STATE_BY_SHARE <- STATE_KOREAN |>
 ```
 
 
-*Welcomed by the New Colossus: An Atlas of American Communities*
+# *Welcomed by the New Colossus: An Atlas of American Communities*
 
 Though I can make out the restless figures around me, it feels less like I am picking my way through a crowd than moving through a thick, amorphous sludge. I stumble into a clearer patch of sidewalk, where my next obstacles are rats darting between garbage bags, cigarette smoke hanging in the air, and sharp laughter cutting through the din. By this point, I have regained my senses enough to take in the scene around me: people waiting in line for karaoke rooms, the mixed smells of fish cake soup and desserts wafting from a nearby food hall, and, perhaps most noticeably, the vast landscape of Korean writing emblazoned across bright signs several stories high. Such is the typical, bustling nature of Manhattan’s Koreatown on a Friday night.
 
