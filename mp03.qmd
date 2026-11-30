@@ -2755,7 +2755,8 @@ METRO_LANGUAGE_PLOT <- METRO_LANGUAGE |>
   scale_x_continuous(labels = label_percent(), limits = c(0, 1), expand = expansion(mult = c(0, 0.02))) +
   labs(
     title = "Where Korean-Language Services Reach the Most People",
-    subtitle = "Share of Korean speakers (ages 5+) who speak English less than 'very well'; 12 metros with the most Korean speakers",
+    subtitle = "Share of Korean speakers (ages 5+) who speak English less than 'very well'; 
+    12 metros with the most Korean speakers",
     x = "Share with limited English",
     y = NULL,
     caption = "Source: ACS 2020–2024 5-year, table C16001. New York metro highlighted."
