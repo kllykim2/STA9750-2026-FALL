@@ -280,7 +280,7 @@ Our team summary found the two sectors nearly tied, with about 95% of launches s
 **How do outcomes and failure types change as a rocket design gains experience, and does experience explain any of the commercial–government difference?**
 :::
 
-Guikema and Paté-Cornell (2005) used a Bayesian model to estimate that a new rocket’s first flight fails about one time in three times. This made me wonder whether new rockets are more likely to fail for commercial or government providers, and if it could explain the difference in their success rates.
+Guikema and Paté-Cornell (2005) used a Bayesian model to estimate that a new rocket’s first flight fails about one in three times. This made me wonder whether new rockets are more likely to fail for commercial or government providers, and if it could explain the difference in their success rates.
 
 The analysis uses three sources: 
 
@@ -293,7 +293,7 @@ Let's begin!
 # Data Acquisition
 
 ::: {.callout-note title="Information on Caching" collapse="true"}
-Every source is downloaded once and saved in `data/`. This matters most for LL2, the database behind the team file because its free tier allows 15 requests an hour, so a fresh pull can take about two hours. The Wikipedia crawler also waits three seconds between articles to avoid being blocked.
+Every source is downloaded once and saved in `data/`. This matters most for LL2, the database behind the team file because its free tier allows 15 requests an hour, so a fresh pull can take about two hours! The Wikipedia crawler also waits three seconds between articles to avoid being blocked.
 
 :::
 
@@ -551,7 +551,7 @@ r7_prior_2005 <- orbital |>
 
 ## Data Acquisition - Team Shared File
 
-The team's shared file, `master_launches_2000_2025_gcat.csv`, is my starting point. There is one row per launch from 2000–2025 with information about the outcome, sector, target orbit and the GCAT launch tag that was matched. I use that tag to link each launch to GCAT's full history, because otherwise, a 2005 Soyuz for example, would look new even though its design had already flown **`{r} comma(r7_prior_2005)`** times.
+The team's shared file, `master_launches_2000_2025_gcat.csv`, is my starting point. There is one row for every launch from 2000–2025 with information about the outcome, sector, target orbit and the GCAT launch tag that was matched. I use that tag to link each launch to GCAT's full history, because otherwise, a 2005 Soyuz for example, would look new even though its design had already flown **`{r} comma(r7_prior_2005)`** times.
 
 The function below downloads the file from the team's GitHub repository and applies the baseline rules shared across the team.
 
@@ -937,7 +937,7 @@ family_debut <- function(orbital, gcat_orgs) {
 
 Other decisions include:
 
-- **Early flights** are a configuration's first five; flight 6 onward is considered as later. This is the same “infancy” window Guikema and Paté-Cornell (2005) used.
+- **Early flights** are the configuration's first five flights. Flight 6 onward is considered as "later flights". This is the same “infancy window" that Guikema and Paté-Cornell (2005) used.
 - **Size** is how much a rocket can lift to low Earth orbit: small (under 2 tonnes), medium (2–20 tonnes) or heavy (over 20 tonnes).
 - **Lineage**: if GCAT lists the first operator of a commercial rocket's family as a business, it's considered a start-up rocket. Otherwise it came from a government program.
 - **Team rules** come with the team's baseline: partial failures count as failures, Private and Multinational providers are dropped, and United Space Alliance (the Space Shuttle's operator) counts as government.
@@ -1134,9 +1134,9 @@ outcome_cmp <- wiki_matched |>
 outcome_ok <- filter(outcome_cmp, same_scope)
 ```
 
-Wikipedia lists `{r} nrow(wiki)` rockets in service, and `{r} nrow(wiki_cmp)` of them match GCAT exactly. For **`{r} as_pct(mean(wiki_cmp$within10))`** of those, the two sources' launch counts are within 10% of each other, with most of the differences come from the rockets being named differently. The two sources also put `{r} as_pct(mean(size_cmp$small_wiki == size_cmp$small_gcat))` of `{r} nrow(size_cmp)` rockets in the same size class. 
+Wikipedia lists `{r} nrow(wiki)` rockets in service, and `{r} nrow(wiki_cmp)` of them match GCAT exactly. For **`{r} as_pct(mean(wiki_cmp$within10))`** of those, the two sources' launch counts are within 10% of each other, with most of the differences coming from the rockets being named differently. The two sources also put `{r} as_pct(mean(size_cmp$small_wiki == size_cmp$small_gcat))` of `{r} nrow(size_cmp)` rockets in the same size class. 
 
-Almost all of the launches where they disagree (`{r} as_pct(miss_sector)`) are by government rockets, which my start-up comparison doesn't include. Finally, for the `{r} nrow(outcome_ok)` rockets in  Wikipedia articles, the two sources' failure counts are within one failure of each other **`{r} as_pct(mean(abs(outcome_ok$gcat_f - outcome_ok$failures_ib) <= 1))`** of the time. So overall, the GCAT's records hold up well.
+Almost all of the launches where they disagree (`{r} as_pct(miss_sector)`) are by government rockets, which my start-up comparison doesn't include. Finally, for the `{r} nrow(outcome_ok)` rockets in  Wikipedia articles, the two sources' failure counts are within one failure of each other **`{r} as_pct(mean(abs(outcome_ok$gcat_f - outcome_ok$failures_ib) <= 1))`** of the time. So overall, GCAT's records hold up well.
 
 ::: {.callout-note title="Show the rockets where the two sources disagree" collapse="true"}
 ```{r}
@@ -1212,7 +1212,7 @@ checks |>
 
 To answer this, I compare the maiden-flight success of every new rocket type since 1960, by decade and size.
 
-The vertical lines are 95% Wilson intervals, where a longer line represents less certainty. I decided to pivot to Wilson intervals because the usual standard-error formula calculations gave ranges above 100% for 3 of the 14 points.
+The vertical lines are 95% Wilson intervals, where a longer line represents more uncertainty. I decided to pivot to Wilson intervals because the usual standard-error formula calculations gave ranges above 100% for 3 of the 14 points.
 
 ```{r}
 #| label: fn-wilson
@@ -1316,7 +1316,7 @@ girafe(
 )
 ```
 
-Until the 2010s, maiden flights succeeded about 70% to 90% of the time for both sectors. During the 2020s however, the there was a huge drop for *small rockets*, with only **`{r} as_pct(decade_rate("2020s", "Small (< 2 t to orbit)"))`** succeeding versus the **`{r} as_pct(decade_rate("2020s", "Medium & heavy"))`** for larger rockets. Researching further into it, the timing lines up with the small-launcher boom of companies such as Astra, Virgin Orbit and several other Chinese start-ups.
+Until the 2010s, maiden flights succeeded about 70% to 90% of the time for both sectors. During the 2020s however, there was a huge drop for *small rockets*, with only **`{r} as_pct(decade_rate("2020s", "Small (< 2 t to orbit)"))`** succeeding versus **`{r} as_pct(decade_rate("2020s", "Medium & heavy"))`** for larger rockets. Researching further into this, the timing lines up with the small-rocket boom of companies such as Astra, Virgin Orbit and several other Chinese start-ups.
 
 ## Are young commercial rockets all alike?
 
@@ -1461,7 +1461,7 @@ panel_sector + panel_cohort +
   )
 ```
 
-We see that both sectors follow a similar pattern. To compare these two two curves, I used a learning rate, an idea borrowed from Wright (1936). He found that every time a factory built twice as many airplanes, each plane got cheaper by about the same percentage. Here, the learning rate is for how much failure drops every time a rocket design flies twice as many times.
+We see that both sectors follow a similar pattern. To compare these two curves, I used a learning rate, an idea borrowed from Wright (1936). He found that every time a factory built twice as many airplanes, each plane got cheaper by about the same percentage. Here, the learning rate is for how much failure drops every time a rocket design flies twice as many times.
 
 With so few failures, each rate could have turned out differently by chance. To account for this, I built 95% uncertainty ranges by resampling whole rocket designs, since flights of the same design won't be independent of each other.
 
@@ -1589,16 +1589,117 @@ bind_rows(
   style_table()
 ```
 
-Across launches from 2000-2025, everytime the flight doubled, it cut the odds of failure by **`{r} as_pct(lr_sector$estimate[1])`** for commercial and **`{r} as_pct(lr_sector$estimate[2])`** for government rockets.
+Across launches from 2000-2025, every time the flight count doubled, it cut the odds of failure by **`{r} as_pct(lr_sector$estimate[1])`** for commercial and **`{r} as_pct(lr_sector$estimate[2])`** for government rockets.
 
 ### Is it just survivorship?
 
 The immediate next question is whether this is just [survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias): rockets that fail early get cancelled, so a curve could rise even if no rocket ever improved. I tested for this in two ways:
 
-1. **Following the same rockets.** In @fig-curve, part B, I only keep designs that went on to fly at least 10-20 times. The learning rate falls from `{r} as_pct(lr_cohort$estimate[1])` to `{r} as_pct(lr_cohort$estimate[3])`, so about a fifth of the early learning comes from failed rockets being cancelled rather than from rockets actually improving.
+1. **Following the same rockets.** In @fig-curve, part B, I only keep designs that went on to fly at least 10, then 20 times. The learning rate falls from `{r} as_pct(lr_cohort$estimate[1])` to `{r} as_pct(lr_cohort$estimate[3])`, so about a fifth of the early learning comes from failed rockets being cancelled rather than from rockets actually improving.
 2. **Comparing each rocket only with itself.** A conditional logistic regression compares each rocket only with its own other flights. With this method, each doubling of flights cuts the odds of failure by `{r} as_pct(lr_within$estimate[1])` for commercial and `{r} as_pct(lr_within$estimate[2])` for government rockets.
 
-In the end, rockets really do improve with experience and the two sectors learn at the same pace.
+In the end, rockets really do improve with experience and the two sectors learn at the same pace. The next question is what exactly gets better as a rocket flies.
+
+## How do failure types change as a rocket matures?
+
+To check this, I will use failures per 100 launches. If percentages were used, one failure type can look like it's falling just because another is rising.
+
+```{r}
+#| label: fn-stage
+#| code-summary: "Function for Failure Rates by Stage"
+# Failures per 100 launches by where the rocket failed, early vs. later
+#
+# Unlike "share of failures", this is a rate per launch, so it says whether
+# each part of the rocket actually gets safer with experience.
+stage_rate_stat <- function(d) {
+  d |>
+    dplyr::summarise(dplyr::across(c(fail_first, fail_upper, fail_other), mean),
+      .by = phase
+    ) |>
+    tidyr::pivot_longer(-phase, names_to = "where", values_to = "value") |>
+    dplyr::mutate(term = paste(phase, where, sep = "|"), value = 100 * value) |>
+    dplyr::select(term, value)
+}
+```
+
+```{r}
+#| label: stage-rates
+#| code-summary: "Calculating Failure Rates by Stage"
+# GCAT's failure code gives the stage that failed: 0-1 = boosters or first
+# stage, 2+ = upper stages; failures with no stage code are kept separately.
+staged <- launches |>
+  mutate(
+    fail_first = fail == 1 & !is.na(fail_stage) & fail_stage <= 1,
+    fail_upper = fail == 1 & !is.na(fail_stage) & fail_stage >= 2,
+    fail_other = fail == 1 & is.na(fail_stage)
+  )
+
+stage_ci <- boot_summary(staged, stage_rate_stat, n_boot = n_boot) |>
+  separate_wider_delim(term, "|", names = c("phase", "where")) |>
+  mutate(
+    phase = factor(phase, phase_levels),
+    where = factor(
+      where,
+      c("fail_first", "fail_upper", "fail_other"),
+      c("Boosters / first stage", "Upper stages", "Not stage-specific")
+    )
+  )
+stage_rate <- function(p, w) {
+  stage_ci$estimate[stage_ci$phase == p & stage_ci$where == w]
+}
+
+# Propulsion's share of GCAT-coded failures, early vs. later
+prop_share <- function(p) {
+  staged |>
+    filter(fail == 1, gcat_fail == 1, phase == p) |>
+    summarise(share = mean(fail_type == "Propulsion", na.rm = TRUE)) |>
+    pull(share)
+}
+stage_by_sector <- staged |>
+  summarise(
+    first = sum(fail_first), upper = sum(fail_upper), n = n(),
+    .by = c(sector, phase)
+  )
+mature_stage <- function(sector_name, col) {
+  stage_by_sector[[col]][
+    stage_by_sector$sector == sector_name &
+      stage_by_sector$phase == phase_levels[2]
+  ]
+}
+```
+
+```{r}
+#| label: fig-stage
+#| fig-cap: >-
+#|   Failures per 100 launches by where the rocket failed, 2000–2025 (95%
+#|   cluster-bootstrap intervals; GCAT failure codes)
+#| fig-alt: >-
+#|   Dot plot of failures per 100 launches by where the rocket failed,
+#|   comparing a design's first five flights with later flights. Booster and
+#|   first-stage failures fall the most; upper-stage failures fall by about
+#|   half.
+#| fig-height: 3.8
+#| code-summary: "Plotting Failure Rates by Stage"
+ggplot(stage_ci, aes(estimate, where, colour = phase)) +
+  geom_errorbar(
+    aes(xmin = lo, xmax = hi),
+    width = 0, linewidth = 1, orientation = "y",
+    position = position_dodge(0.5)
+  ) +
+  geom_point(size = 3.2, position = position_dodge(0.5)) +
+  scale_colour_manual(values = phase_colours, name = NULL) +
+  scale_y_discrete(limits = rev) +
+  labs(
+    x = "Failures per 100 launches", y = NULL,
+    title = "Where rockets fail in early vs. later flights"
+  )
+```
+
+A rocket's first stage (plus any boosters) lifts it off the ground, and its upper stages finish the trip to orbit. In a design's first five flights, first-stage failures happen `{r} number(stage_rate(phase_levels[1], "Boosters / first stage"), 0.1)` times per 100 launches, falling to `{r} number(stage_rate(phase_levels[2], "Boosters / first stage"), 0.1)` afterward, which is about **`{r} round(stage_rate(phase_levels[1], "Boosters / first stage") / stage_rate(phase_levels[2], "Boosters / first stage"))` times lower**. Upper-stage failures fall only by about half from `{r} number(stage_rate(phase_levels[1], "Upper stages"), 0.1)` to `{r} number(stage_rate(phase_levels[2], "Upper stages"), 0.1)`.
+
+One likely reason is that design mistakes show up early in the first stage which gets fixed, so what's left in mature rockets is mostly upper-stage failures (often due to the engine). This pattern stays true in both sectors: mature commercial rockets had `{r} mature_stage("Commercial", "first")` first-stage failures in `{r} comma(mature_stage("Commercial", "n"))` launches while mature government rockets had `{r} mature_stage("Government", "first")` in `{r} comma(mature_stage("Government", "n"))`.
+
+So rockets do get safer as they fly, but that alone doesn't tell us anything about the gap between the sectors.
 
 ## Does experience explain the sector gap?
 
@@ -1676,41 +1777,106 @@ decomp_value <- function(sample_name, term_name, col = "estimate") {
 ```{r}
 #| label: fig-decomp
 #| fig-cap: >-
-#|   Kitagawa decomposition of the commercial − government success-rate gap
-#|   (95% cluster-bootstrap intervals)
+#|   Kitagawa decomposition of the commercial − government success-rate gap,
+#|   showing how the experience-mix and reliability parts add up to the total
 #| fig-alt: >-
-#|   Dot plot with intervals showing the commercial minus government success-
-#|   rate gap and its two parts, experience mix and reliability at equal
-#|   experience, for all launches and excluding SpaceX. The experience-mix part
-#|   sits near zero in both panels.
-#| fig-height: 3.6
+#|   Waterfall chart in two panels. For all launches, experience mix adds 0.2
+#|   points and reliability at equal experience adds 1.0 point, for a total gap
+#|   of 1.2 points favoring commercial. Excluding SpaceX, the parts are -0.7
+#|   and -0.1 points, for a total of -0.8 points favoring government.
+#| fig-height: 4.4
 #| code-summary: "Plotting the Decomposition"
-ggplot(decomp, aes(estimate, term)) +
-  geom_vline(xintercept = 0, colour = "grey55") +
-  geom_errorbar(
-    aes(xmin = lo, xmax = hi),
-    width = 0.2, colour = "grey40", orientation = "y"
+
+# Waterfall: start at zero, add the experience-mix part, then the
+# reliability part, and land on the total gap
+step_levels <- c(
+  "Experience mix", "Reliability at equal experience", "Total gap"
+)
+waterfall <- decomp |>
+  mutate(term = factor(term, levels = step_levels)) |>
+  arrange(sample, term) |>
+  mutate(
+    step = as.integer(term),
+    end = if_else(
+      term == "Total gap", estimate,
+      cumsum(if_else(term == "Total gap", 0, estimate))
+    ),
+    start = if_else(term == "Total gap", 0, end - estimate),
+    fill_group = case_when(
+      term == "Total gap" ~ "Total",
+      estimate > 0 ~ "Favors commercial",
+      TRUE ~ "Favors government"
+    ),
+    label = paste0(
+      number(100 * estimate, 0.1, style_positive = "plus"), " pts"
+    ),
+    # Labels sit above bars that go up and below bars that go down
+    label_y = if_else(estimate >= 0, pmax(start, end), pmin(start, end)),
+    label_vjust = if_else(estimate >= 0, -0.5, 1.5),
+    .by = sample
+  )
+
+# 95% range of the total gap, for the caption
+total_range <- function(s) {
+  r <- filter(waterfall, sample == s, term == "Total gap")
+  paste(
+    number(100 * r$lo, 0.1, style_positive = "plus"), "to",
+    number(100 * r$hi, 0.1, style_positive = "plus"), "pts"
+  )
+}
+
+ggplot(waterfall) +
+  geom_hline(yintercept = 0, colour = "grey55") +
+  # Dashed connectors carry each running total to the next bar
+  geom_segment(
+    data = \(d) filter(d, term != "Total gap"),
+    aes(x = step + 0.35, xend = step + 0.65, y = end, yend = end),
+    linetype = "dashed", colour = "grey50"
   ) +
-  geom_point(aes(colour = estimate > 0), size = 3.5, show.legend = FALSE) +
+  geom_rect(
+    aes(
+      xmin = step - 0.35, xmax = step + 0.35,
+      ymin = start, ymax = end, fill = fill_group
+    )
+  ) +
+  geom_text(
+    aes(x = step, y = label_y, label = label, vjust = label_vjust),
+    size = 3.6, colour = "#1D2733"
+  ) +
   facet_wrap(~sample) +
-  scale_colour_manual(values = c(`TRUE` = "#E17B39", `FALSE` = "#112747")) +
   scale_x_continuous(
-    breaks = c(-0.04, -0.02, 0, 0.02, 0.04),
-    labels = \(x) number(100 * x, style_positive = "plus")
+    breaks = 1:3,
+    labels = c(
+      "Experience\nmix", "Reliability at\nequal experience", "Total\ngap"
+    )
   ) +
-  theme(
-    panel.spacing = unit(2, "lines"),
-    plot.margin = margin(5.5, 18, 5.5, 5.5)
+  scale_y_continuous(
+    labels = \(x) number(100 * x, style_positive = "plus"),
+    expand = expansion(mult = c(0.2, 0.2))
   ) +
+  scale_fill_manual(
+    values = c(
+      "Favors commercial" = "#E17B39", "Favors government" = "#112747",
+      "Total" = "#8A96A3"
+    ),
+    name = NULL
+  ) +
+  theme(panel.spacing = unit(2, "lines")) +
   labs(
-    x = "Contribution to the gap (percentage points)",
-    y = NULL,
-    title = "Kitagawa decomposition of the sector gap",
-    subtitle = "Positive values favor commercial rockets"
+    x = NULL, y = "Percentage points",
+    title = "How the two parts add up to the sector gap",
+    subtitle = "Commercial minus government success rate, split into two parts",
+    caption = paste0(
+      "The 95% range of the total gap is ", total_range("All launches"),
+      " for all launches and ", total_range("Excluding SpaceX"),
+      " excluding SpaceX."
+    )
   )
 ```
 
-From the figure above, we see that experience mix explains almost none of the gap. Commercial rockets succeed about `{r} round(1000 * decomp_value("All launches", "Total gap"))` more times per 1,000 launches than government rockets, and only about `{r} round(1000 * decomp_value("All launches", "Experience mix"))` of those come from flying a different mix of young and mature rockets. The whole gap is also deemed uncertain because its 95% range includes zero.
+From the figure above, we see that experience mix explains almost none of the gap. Commercial rockets succeed about `{r} round(1000 * decomp_value("All launches", "Total gap"))` more times per 1,000 launches than government rockets (the +1.2-point total gap), and only about `{r} round(1000 * decomp_value("All launches", "Experience mix"))` of those come from flying a different mix of young and mature rockets. The whole gap is also uncertain because its 95% range includes zero.
+
+Without SpaceX, the gap flips. Government rockets succeed about `{r} abs(round(1000 * decomp_value("Excluding SpaceX", "Total gap")))` more times per 1,000 launches, and about `{r} abs(round(1000 * decomp_value("Excluding SpaceX", "Experience mix")))` of those come from experience mix. This part is also uncertain because its 95% range includes zero, so experience mix does not clearly explain the gap either way.
 
 ```{r}
 #| label: fig-mix
@@ -1774,11 +1940,13 @@ girafe(
 )
 ```
 
-As shown above, commercial rockets have many more flights past their 100th launch but far fewer flights in the 26–100 range, where about 98% of launches in both sectors succeed. These two differences mostly "cancels out", so commercial's extra experience barely helps its success rate.
+As shown above, commercial rockets have many more flights past their 100th launch but far fewer flights in the 26–100 range, where about 98% of launches in both sectors succeed. These two differences mostly "cancel out", so commercial's extra experience barely helps its success rate.
+
+If experience mix isn't the answer, maybe we can look further into commercial.
 
 ## Two Kinds of "Commercial" {#sec-lineage}
 
-So far, commercial has been treated as one group, but some commercial providers fly rockets they designed themselves, like SpaceX and Rocket Lab, while others fly rockets that a government designed, like Arianespace's Ariane 5. This difference will be defined as the lineage. 
+So far, commercial has been treated as one group, but some commercial providers fly rockets they designed themselves, like SpaceX or Rocket Lab, while others fly rockets that are government designed, like Arianespace's Ariane 5. This is defined as lineage. 
 
 ```{r}
 #| label: fig-lineage
@@ -1842,11 +2010,11 @@ ggplot(lineage_tbl, aes(rate, fct_rev(lineage), colour = phase)) +
   )
 ```
 
-This was the most surprising result of my analysis thus far. Start-up commercial rockets succeed only **`{r} as_pct(rate_all_sizes("Start-up commercial", phase_levels[1]))`** of the time in their first five flights - the worst of the three groups. After that, they sky rocket to **`{r} as_pct(rate_all_sizes("Start-up commercial", phase_levels[2]), 1)`**, the highest success rate! On the other hand, government-designed commercial rockets barely change, from `{r} as_pct(rate_all_sizes("Government-designed commercial", phase_levels[1]))` to `{r} as_pct(rate_all_sizes("Government-designed commercial", phase_levels[2]))`.
+This was the most surprising result of my analysis thus far. Start-up commercial rockets succeed only **`{r} as_pct(rate_all_sizes("Start-up commercial", phase_levels[1]))`** of the time in their first five flights - the worst of the three groups. After that, they skyrocket to **`{r} as_pct(rate_all_sizes("Start-up commercial", phase_levels[2]), 1)`**, the highest success rate! On the other hand, government-designed commercial rockets barely change, from `{r} as_pct(rate_all_sizes("Government-designed commercial", phase_levels[1]))` to `{r} as_pct(rate_all_sizes("Government-designed commercial", phase_levels[2]))`.
 
 ### Is it lineage, or something else?
 
-The question here isn't whether start-ups end up more reliable, but whether if they improve more. Using the [difference-in-differences](https://en.wikipedia.org/wiki/Difference_in_differences) method, I take each group's improvement from early to later flights and subtract one from the other to find how much more start-ups improve than government-designed commercial rockets.
+The question here isn't whether start-ups end up more reliable, but whether they improve more. Using the [difference-in-differences](https://en.wikipedia.org/wiki/Difference_in_differences) method, I take each group's improvement from early to later flights and subtract one from the other to find how much more start-ups improve than government-designed commercial rockets.
 
 ```{r}
 #| label: fn-did
@@ -1960,7 +2128,7 @@ adj_orbit <- boot_summary(
 main <- filter(robust, check == "Main comparison")
 ```
 
-Start-ups improve **`{r} as_pts(main$estimate)`** more than government-designed commercial rockets. But the 95% range of `{r} as_range(main$lo, main$hi, as_pts)` includes 0, so it's possible both groups improve by the same amount. To check this, I re-ran it several more ways below.
+Start-ups improve **`{r} as_pts(main$estimate)`** more than government-designed commercial rockets. But the 95% range of `{r} as_range(main$lo, main$hi, as_pts)` includes 0, so it's possible both groups improve by the same amount.
 
 ::: {.panel-tabset}
 ## Robustness checks
@@ -1995,14 +2163,12 @@ robust |>
 
 ## Adjusted model
 
-A **logistic regression** compares start-ups and government-designed rockets as if they had launched in the same year and were the same size. It finds the extra failure risk of the first five flights is about **`{r} number(adj$estimate, 0.1)` times** bigger for start-ups (95% range`{r} number(adj$lo, 0.1)` to `{r} number(adj$hi, 0.1)`). The range is wide but stays above 1, where 1 represents no difference.
+A **logistic regression** compares start-ups and government-designed rockets as if they had launched in the same year and were the same size. It finds the extra failure risk of the first five flights is about **`{r} number(adj$estimate, 0.1)` times** bigger for start-ups (95% range `{r} number(adj$lo, 0.1)` to `{r} number(adj$hi, 0.1)`). The range is wide but stays above 1, where 1 represents no difference.
 
-Some missions are harder than others, so I also added each launch's destination orbit as a rough measure to account for mission difficulty. However, the result barely changes, at about **`{r} number(adj_orbit$estimate, 0.1)` times** (95% range `{r} number(adj_orbit$lo, 0.1)` to `{r} number(adj_orbit$hi, 0.1)`), meaning harder missions don't explain the start-ups' early failures.
+Some missions are harder than others, so I also added each launch's destination orbit as a rough measure to account for the mission's difficulty. However, the result barely changes, at about **`{r} number(adj_orbit$estimate, 0.1)` times** (95% range `{r} number(adj_orbit$lo, 0.1)` to `{r} number(adj_orbit$hi, 0.1)`), meaning harder missions don't explain the start-ups' early failures.
 :::
 
-Every check shows start-ups improving more than government-designed rockets, but only 1 stays above zero, so most of them could still be due to chance. The gap is clearest for small rockets, where start-ups go from 63% to 94% success. For medium and heavy rockets, the difference is much smaller. Overall, start-ups seem to fail more in their early flights because their rockets are new, but the evidence isn't strong enough to be certain.
-
-The chart below is interactive! Hover over a line to see which rocket it is.
+Every check shows start-ups improving more than government-designed rockets, but only 1 stays above zero, so most of them could still be due to chance. The gap is clearest for small rockets, where start-ups go from 63% to 94% success, while for medium and heavy rockets, the difference is much smaller. Overall, start-ups seem to fail more in their early flights because their rockets are new, but the evidence isn't strong enough to be certain.
 
 ```{r}
 #| label: fig-growth
@@ -2063,9 +2229,9 @@ girafe(
 )
 ```
 
-### Would a different experience count change this?
+## Would a different experience count change this?
 
-The team's mater file has its own experience count from LL2's records back to 1957. Lets see if using it would change the results.
+The team's master file has its own experience count from LL2's records back to 1957. Let's see if using it would change the results.
 
 ```{r}
 #| label: count-check
@@ -2108,105 +2274,6 @@ The two counts put a launch in the same group `{r} as_pct(same_phase)` of the ti
 
 Re-running the key results with the team's count changes very little. Learning rates stay about a third for commercial, a quarter for government rockets, and start-ups still improve more than government-designed rockets.
 
-## How do failure types change as a rocket matures?
-
-To check this, I will use failures per 100 launches. If percentages were used, one failure type can look like it's falling just because another is rising.
-
-```{r}
-#| label: fn-stage
-#| code-summary: "Function for Failure Rates by Stage"
-# Failures per 100 launches by where the rocket failed, early vs. later
-#
-# Unlike "share of failures", this is a rate per launch, so it says whether
-# each part of the rocket actually gets safer with experience.
-stage_rate_stat <- function(d) {
-  d |>
-    dplyr::summarise(dplyr::across(c(fail_first, fail_upper, fail_other), mean),
-      .by = phase
-    ) |>
-    tidyr::pivot_longer(-phase, names_to = "where", values_to = "value") |>
-    dplyr::mutate(term = paste(phase, where, sep = "|"), value = 100 * value) |>
-    dplyr::select(term, value)
-}
-```
-
-```{r}
-#| label: stage-rates
-#| code-summary: "Calculating Failure Rates by Stage"
-# GCAT's failure code gives the stage that failed: 0-1 = boosters or first
-# stage, 2+ = upper stages; failures with no stage code are kept separately.
-staged <- launches |>
-  mutate(
-    fail_first = fail == 1 & !is.na(fail_stage) & fail_stage <= 1,
-    fail_upper = fail == 1 & !is.na(fail_stage) & fail_stage >= 2,
-    fail_other = fail == 1 & is.na(fail_stage)
-  )
-
-stage_ci <- boot_summary(staged, stage_rate_stat, n_boot = n_boot) |>
-  separate_wider_delim(term, "|", names = c("phase", "where")) |>
-  mutate(
-    phase = factor(phase, phase_levels),
-    where = factor(
-      where,
-      c("fail_first", "fail_upper", "fail_other"),
-      c("Boosters / first stage", "Upper stages", "Not stage-specific")
-    )
-  )
-stage_rate <- function(p, w) {
-  stage_ci$estimate[stage_ci$phase == p & stage_ci$where == w]
-}
-
-# Propulsion's share of GCAT-coded failures, early vs. later
-prop_share <- function(p) {
-  staged |>
-    filter(fail == 1, gcat_fail == 1, phase == p) |>
-    summarise(share = mean(fail_type == "Propulsion", na.rm = TRUE)) |>
-    pull(share)
-}
-stage_by_sector <- staged |>
-  summarise(
-    first = sum(fail_first), upper = sum(fail_upper), n = n(),
-    .by = c(sector, phase)
-  )
-mature_stage <- function(sector_name, col) {
-  stage_by_sector[[col]][
-    stage_by_sector$sector == sector_name &
-      stage_by_sector$phase == phase_levels[2]
-  ]
-}
-```
-
-```{r}
-#| label: fig-stage
-#| fig-cap: >-
-#|   Failures per 100 launches by where the rocket failed, 2000–2025 (95%
-#|   cluster-bootstrap intervals; GCAT failure codes)
-#| fig-alt: >-
-#|   Dot plot of failures per 100 launches by where the rocket failed,
-#|   comparing a design's first five flights with later flights. Booster and
-#|   first-stage failures fall the most; upper-stage failures fall by about
-#|   half.
-#| fig-height: 3.8
-#| code-summary: "Plotting Failure Rates by Stage"
-ggplot(stage_ci, aes(estimate, where, colour = phase)) +
-  geom_errorbar(
-    aes(xmin = lo, xmax = hi),
-    width = 0, linewidth = 1, orientation = "y",
-    position = position_dodge(0.5)
-  ) +
-  geom_point(size = 3.2, position = position_dodge(0.5)) +
-  scale_colour_manual(values = phase_colours, name = NULL) +
-  scale_y_discrete(limits = rev) +
-  labs(
-    x = "Failures per 100 launches", y = NULL,
-    title = "Where rockets fail in early vs. later flights"
-  )
-```
-
-A rocket's first stage (plus any boosters) lifts it off the ground, and its upper stages finish the trip to orbit. In a design's first five flights, first-stage failures happen `{r} number(stage_rate(phase_levels[1], "Boosters / first stage"), 0.1)` times per 100 launches, falling to `{r} number(stage_rate(phase_levels[2], "Boosters / first stage"), 0.1)` afterward, which is about **`{r} round(stage_rate(phase_levels[1], "Boosters / first stage") / stage_rate(phase_levels[2], "Boosters / first stage"))` times lower**. Upper-stage failures fall only by about half from `{r} number(stage_rate(phase_levels[1], "Upper stages"), 0.1)` to `{r} number(stage_rate(phase_levels[2], "Upper stages"), 0.1)`.
-
-One likely reason is that design mistakes show up early in the first stage and get fixed. What's left in mature rockets is mostly upper-stage failures which is often due to the engine. The pattern stays true in both sectors: mature commercial rockets had `{r} mature_stage("Commercial", "first")` first-stage failures in `{r} comma(mature_stage("Commercial", "n"))` launches while mature government rockets had `{r} mature_stage("Government", "first")` in `{r} comma(mature_stage("Government", "n"))`.
-
 # Answer to SQ3 and Link to OQ
 
 ::: {.findings}
@@ -2215,16 +2282,18 @@ One likely reason is that design mistakes show up early in the first stage and g
 1. **Rockets improve with experience in both sectors.** 
 The more a rocket flies, the lower its odds of failure. Both sectors, Commercial and Government, learn at the same pace.
 2. **The type of failure changes.** 
-First-stage failures drop with experience - much faster than upper-stage failures. Mature rockets fail mostly in their upper stages.
+First-stage failures drop with experience much faster than upper-stage failures. Mature rockets fail mostly in their upper stages.
 3. **Experience does not explain the sector gap.** 
 The two sectors' mix of young and mature rockets accounts for almost none of it.
 4. **Lineage may matter more than the label.** 
-Start-up rockets, especially small ones, fail most in their first flights but then become the most reliable group, while government-designed commercial rockets stay constant.
+Start-up rockets, especially small ones, fail most in their first flights but then become the most reliable group, while government-designed commercial rockets stay consistent.
 :::
 
-For the OQ, my results suggest that "commercial vs. government" may be too broad a split. The commercial sector seems to be made of two distinct groups: start-ups that fail early and then improve, and companies flying proven government-designed rockets. The results of these two groups may partly cancel each other out, which could help explain why the two sectors look nearly tied.
+For the OQ, my results suggest that "commercial vs. government" may be too broad a split. The commercial sector seems to be made of two distinct groups: start-ups that fail early and then improve, and companies that fly proven government-designed rockets. The results of these two groups partly cancel each other out, which may explain why the two sectors look nearly tied.
 
-This also fits my teammates' findings: Nastassjia's newcomer result shows the same pattern of her new providers also failing more in their first launches, just like the start-up rockets. Additionally, Christopher's findings add context to what happens after a failure. Government providers more often have another successful launch within a year, on any of their rockets, while commercial providers more often get the same rocket that failed flying again.
+My teammates' findings also support this. Nastassjia's newcomer result shows the same pattern as my start-up rockets, since her new providers also fail more in their first launches. Furthermore, Andrew found that just five rocket configurations account for about a quarter of each sector's failures, which suggests that specific rockets matter more than the sector they belong to.
+
+To conclude, experience influences how reliable a rocket is, but it only helps explain the gap between sectors if we look at which commercial rockets are gaining that experience.
 
 ## Limitations
 
@@ -2260,7 +2329,7 @@ This also fits my teammates' findings: Nastassjia's newcomer result shows the sa
 
 ::: {.callout-note title="AI Usage Statement" collapse="true"}
 
-Claude was used to help learn about rockets and their concepts, write and debug code, design the website, figure out the best way to execute an idea (and help introduce me to new ideas, such as, but not limited to the Kitagawa decomposition if it was a better method) and come up with ideas on how to explain results. It also helped with finding data sources, create the references, and guided me through through Github when I ran into errors. Finally, it used to calculate the word count of the report. All other non-code was written by me. 
+Claude was used to help learn about rockets, write and debug code, design the website, figure out the best way to execute an idea (and help introduce me to new ideas, such as, but not limited to the Kitagawa decomposition if it was a better method) and come up with ideas on how to explain results. It also helped with finding data sources and references, create the citations, and guide me through through Github when I ran into errors. Finally, it used to calculate the word count of the report. All other non-code was written by me. 
 
 :::
 
