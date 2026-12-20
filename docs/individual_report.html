@@ -5714,7 +5714,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 <section id="data-acquisition---gcat" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="data-acquisition---gcat"><span class="header-section-number">2.1</span> Data Acquisition - GCAT</h2>
-<p>GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us <em>where</em> a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.</p>
+<p>GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us where a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Functions for Reading GCAT and Building the Flight History</summary>
@@ -10417,6 +10417,18 @@ Figure 7: Failures per 100 launches by where the rocket failed, 2000–2025 (95
 </section>
 <section id="data-sources-and-references" class="level1 unnumbered">
 <h1 class="unnumbered">Data Sources and References</h1>
+<div class="callout callout-style-default callout-note callout-titled" title="Show all data sources and references">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show all data sources and references
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Aerospace Corporation. Launch vehicle mission success predictions, based on M. Moore, <em>Launch Vehicle Mission Success</em> (TOR-2019-01315). <a href="https://aerospace.org/node/26526/printable/print" class="uri">https://aerospace.org/node/26526/printable/print</a></li>
 <li>Axios (2023, March 28). Launching rockets isn’t enough for space companies. <a href="https://www.axios.com/2023/03/28/rocket-launch-companies" class="uri">https://www.axios.com/2023/03/28/rocket-launch-companies</a></li>
@@ -10437,8 +10449,11 @@ Figure 7: Failures per 100 launches by where the rocket failed, 2000–2025 (95
 <li>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association</em>, 22(158), 209–212. <a href="https://www.jstor.org/stable/2276774" class="uri">https://www.jstor.org/stable/2276774</a></li>
 <li>Wright, T. P. (1936). Factors affecting the cost of airplanes. <em>Journal of the Aeronautical Sciences</em>, 3(4), 122–128. doi:10.2514/8.155</li>
 </ul>
+</div>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -10447,7 +10462,7 @@ Figure 7: Failures per 100 launches by where the rocket failed, 2000–2025 (95
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Claude was used to help learn about rockets and their concepts, write and debug code, design the website, figure out the best way to execute an idea (and help introduce me to new ideas, such as, but not limited to the Kitagawa decomposition if it was a better method) and come up with ideas on how to explain results. It also helped with finding data sources, create the references, and guided me through through Github when I ran into errors. Finally, it used to calculate the word count of the report. All other non-code was written by me.</p>
 </div>
@@ -11303,7 +11318,7 @@ Figure 7: Failures per 100 launches by where the rocket failed, 2000–2025 (95
 <span id="cb37-391"><a href="#cb37-391" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-392"><a href="#cb37-392" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Acquisition - GCAT</span></span>
 <span id="cb37-393"><a href="#cb37-393" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-394"><a href="#cb37-394" aria-hidden="true" tabindex="-1"></a>GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us *where* a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.</span>
+<span id="cb37-394"><a href="#cb37-394" aria-hidden="true" tabindex="-1"></a>GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us where a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.</span>
 <span id="cb37-395"><a href="#cb37-395" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-398"><a href="#cb37-398" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb37-399"><a href="#cb37-399" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fn-gcat</span></span>
@@ -13149,34 +13164,38 @@ Figure 7: Failures per 100 launches by where the rocket failed, 2000–2025 (95
 <span id="cb37-2307"><a href="#cb37-2307" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-2308"><a href="#cb37-2308" aria-hidden="true" tabindex="-1"></a><span class="fu"># Data Sources and References {.unnumbered}</span></span>
 <span id="cb37-2309"><a href="#cb37-2309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-2310"><a href="#cb37-2310" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Aerospace Corporation. Launch vehicle mission success predictions, based on M. Moore, *Launch Vehicle Mission Success* (TOR-2019-01315). <span class="ot">&lt;https://aerospace.org/node/26526/printable/print&gt;</span></span>
-<span id="cb37-2311"><a href="#cb37-2311" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Axios (2023, March 28). Launching rockets isn&#39;t enough for space companies. <span class="ot">&lt;https://www.axios.com/2023/03/28/rocket-launch-companies&gt;</span></span>
-<span id="cb37-2312"><a href="#cb37-2312" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Discover Magazine. The how and why of rockets&#39; staging. <span class="ot">&lt;https://discovermagazine.com/the-sciences/the-how-and-why-of-rockets-staging&gt;</span></span>
-<span id="cb37-2313"><a href="#cb37-2313" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Guikema, S. D., &amp; Paté-Cornell, M. E. (2005). Probability of infancy problems for space launch vehicles. *Reliability Engineering &amp; System Safety*. doi:10.1016/j.ress.2004.06.001</span>
-<span id="cb37-2314"><a href="#cb37-2314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Kitagawa, E. M. (1955). Components of a difference between two rates. *Journal of the American Statistical Association*, 50(272), 1168–1194. <span class="ot">&lt;https://www.jstor.org/stable/2281213&gt;</span></span>
-<span id="cb37-2315"><a href="#cb37-2315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>McDowell, J. C. *General Catalog of Artificial Space Objects* (GCAT). <span class="ot">&lt;https://planet4589.org/space/gcat/&gt;</span></span>
-<span id="cb37-2316"><a href="#cb37-2316" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>McDowell, J. C. GCAT documentation on launch success and failure codes, used to classify which stage failed and why. <span class="ot">&lt;https://planet4589.org/space/gcat/web/intro/success.html&gt;</span></span>
-<span id="cb37-2317"><a href="#cb37-2317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NASA Glenn Research Center. *Beginner&#39;s Guide to Rockets*. <span class="ot">&lt;https://www.grc.nasa.gov/www/k-12/rocket/&gt;</span></span>
-<span id="cb37-2318"><a href="#cb37-2318" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Our World in Data. Learning curves: What does it mean for a technology to follow Wright&#39;s Law? <span class="ot">&lt;https://ourworldindata.org/learning-curve&gt;</span></span>
-<span id="cb37-2319"><a href="#cb37-2319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Space Devs. *Launch Library 2 API*, v2.3.0. <span class="ot">&lt;https://thespacedevs.com/llapi&gt;</span></span>
-<span id="cb37-2320"><a href="#cb37-2320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Team Rocket (2026). *Commercial vs. government launch reliability, 2000–2025*: team summary report and shared data rules.</span>
-<span id="cb37-2321"><a href="#cb37-2321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Therneau, T. M. *survival: Survival Analysis* (R package version 3.8-6), used for conditional logistic regression. <span class="ot">&lt;https://CRAN.R-project.org/package=survival&gt;</span></span>
-<span id="cb37-2322"><a href="#cb37-2322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Comparison of orbital launch systems*, *Comparison of retired orbital launch systems*, and the linked rocket articles (infoboxes), accessed through the MediaWiki API.</span>
-<span id="cb37-2323"><a href="#cb37-2323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Difference in differences*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Difference_in_differences&gt;</span></span>
-<span id="cb37-2324"><a href="#cb37-2324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Experience curve effect*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Experience_curve_effect&gt;</span></span>
-<span id="cb37-2325"><a href="#cb37-2325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Survivorship bias*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Survivorship_bias&gt;</span></span>
-<span id="cb37-2326"><a href="#cb37-2326" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158), 209–212. <span class="ot">&lt;https://www.jstor.org/stable/2276774&gt;</span></span>
-<span id="cb37-2327"><a href="#cb37-2327" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wright, T. P. (1936). Factors affecting the cost of airplanes. *Journal of the Aeronautical Sciences*, 3(4), 122–128. doi:10.2514/8.155</span>
-<span id="cb37-2328"><a href="#cb37-2328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-2329"><a href="#cb37-2329" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;AI Usage Statement&quot; collapse=&quot;true&quot;}</span>
+<span id="cb37-2310"><a href="#cb37-2310" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Show all data sources and references&quot; collapse=&quot;true&quot;}</span>
+<span id="cb37-2311"><a href="#cb37-2311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-2312"><a href="#cb37-2312" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Aerospace Corporation. Launch vehicle mission success predictions, based on M. Moore, *Launch Vehicle Mission Success* (TOR-2019-01315). <span class="ot">&lt;https://aerospace.org/node/26526/printable/print&gt;</span></span>
+<span id="cb37-2313"><a href="#cb37-2313" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Axios (2023, March 28). Launching rockets isn&#39;t enough for space companies. <span class="ot">&lt;https://www.axios.com/2023/03/28/rocket-launch-companies&gt;</span></span>
+<span id="cb37-2314"><a href="#cb37-2314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Discover Magazine. The how and why of rockets&#39; staging. <span class="ot">&lt;https://discovermagazine.com/the-sciences/the-how-and-why-of-rockets-staging&gt;</span></span>
+<span id="cb37-2315"><a href="#cb37-2315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Guikema, S. D., &amp; Paté-Cornell, M. E. (2005). Probability of infancy problems for space launch vehicles. *Reliability Engineering &amp; System Safety*. doi:10.1016/j.ress.2004.06.001</span>
+<span id="cb37-2316"><a href="#cb37-2316" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Kitagawa, E. M. (1955). Components of a difference between two rates. *Journal of the American Statistical Association*, 50(272), 1168–1194. <span class="ot">&lt;https://www.jstor.org/stable/2281213&gt;</span></span>
+<span id="cb37-2317"><a href="#cb37-2317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>McDowell, J. C. *General Catalog of Artificial Space Objects* (GCAT). <span class="ot">&lt;https://planet4589.org/space/gcat/&gt;</span></span>
+<span id="cb37-2318"><a href="#cb37-2318" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>McDowell, J. C. GCAT documentation on launch success and failure codes, used to classify which stage failed and why. <span class="ot">&lt;https://planet4589.org/space/gcat/web/intro/success.html&gt;</span></span>
+<span id="cb37-2319"><a href="#cb37-2319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NASA Glenn Research Center. *Beginner&#39;s Guide to Rockets*. <span class="ot">&lt;https://www.grc.nasa.gov/www/k-12/rocket/&gt;</span></span>
+<span id="cb37-2320"><a href="#cb37-2320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Our World in Data. Learning curves: What does it mean for a technology to follow Wright&#39;s Law? <span class="ot">&lt;https://ourworldindata.org/learning-curve&gt;</span></span>
+<span id="cb37-2321"><a href="#cb37-2321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Space Devs. *Launch Library 2 API*, v2.3.0. <span class="ot">&lt;https://thespacedevs.com/llapi&gt;</span></span>
+<span id="cb37-2322"><a href="#cb37-2322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Team Rocket (2026). *Commercial vs. government launch reliability, 2000–2025*: team summary report and shared data rules.</span>
+<span id="cb37-2323"><a href="#cb37-2323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Therneau, T. M. *survival: Survival Analysis* (R package version 3.8-6), used for conditional logistic regression. <span class="ot">&lt;https://CRAN.R-project.org/package=survival&gt;</span></span>
+<span id="cb37-2324"><a href="#cb37-2324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Comparison of orbital launch systems*, *Comparison of retired orbital launch systems*, and the linked rocket articles (infoboxes), accessed through the MediaWiki API.</span>
+<span id="cb37-2325"><a href="#cb37-2325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Difference in differences*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Difference_in_differences&gt;</span></span>
+<span id="cb37-2326"><a href="#cb37-2326" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Experience curve effect*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Experience_curve_effect&gt;</span></span>
+<span id="cb37-2327"><a href="#cb37-2327" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wikipedia contributors. *Survivorship bias*. <span class="ot">&lt;https://en.wikipedia.org/wiki/Survivorship_bias&gt;</span></span>
+<span id="cb37-2328"><a href="#cb37-2328" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158), 209–212. <span class="ot">&lt;https://www.jstor.org/stable/2276774&gt;</span></span>
+<span id="cb37-2329"><a href="#cb37-2329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wright, T. P. (1936). Factors affecting the cost of airplanes. *Journal of the Aeronautical Sciences*, 3(4), 122–128. doi:10.2514/8.155</span>
 <span id="cb37-2330"><a href="#cb37-2330" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-2331"><a href="#cb37-2331" aria-hidden="true" tabindex="-1"></a>Claude was used to help learn about rockets and their concepts, write and debug code, design the website, figure out the best way to execute an idea (and help introduce me to new ideas, such as, but not limited to the Kitagawa decomposition if it was a better method) and come up with ideas on how to explain results. It also helped with finding data sources, create the references, and guided me through through Github when I ran into errors. Finally, it used to calculate the word count of the report. All other non-code was written by me. </span>
+<span id="cb37-2331"><a href="#cb37-2331" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb37-2332"><a href="#cb37-2332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-2333"><a href="#cb37-2333" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb37-2333"><a href="#cb37-2333" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;AI Usage Statement&quot; collapse=&quot;true&quot;}</span>
 <span id="cb37-2334"><a href="#cb37-2334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-2335"><a href="#cb37-2335" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb37-2336"><a href="#cb37-2336" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;p class=&quot;sign-off&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201.5c3.2%202.6%204.7%206.3%204.5%2011L15%2016H9l-1.5-3.5C7.3%207.8%208.8%204.1%2012%201.5z%22%20fill%3D%22%23a3450a%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.6%22%20r%3D%221.9%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M9%2016l-3.2%203.2.4-4.8L8%2012.4zM15%2016l3.2%203.2-.4-4.8L16%2012.4z%22%20fill%3D%22%23e17b39%22/%3E%3Cpath%20d%3D%22M10.4%2017h3.2L12%2022z%22%20fill%3D%22%23e17b39%22/%3E%3C/svg%3E&quot;&gt;End of mission · Thanks for flying with Team Rocket&lt;img alt=&quot;&quot; src=&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201.5c3.2%202.6%204.7%206.3%204.5%2011L15%2016H9l-1.5-3.5C7.3%207.8%208.8%204.1%2012%201.5z%22%20fill%3D%22%23a3450a%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.6%22%20r%3D%221.9%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M9%2016l-3.2%203.2.4-4.8L8%2012.4zM15%2016l3.2%203.2-.4-4.8L16%2012.4z%22%20fill%3D%22%23e17b39%22/%3E%3Cpath%20d%3D%22M10.4%2017h3.2L12%2022z%22%20fill%3D%22%23e17b39%22/%3E%3C/svg%3E&quot;&gt;&lt;/p&gt;</span></span>
-<span id="cb37-2337"><a href="#cb37-2337" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb37-2335"><a href="#cb37-2335" aria-hidden="true" tabindex="-1"></a>Claude was used to help learn about rockets and their concepts, write and debug code, design the website, figure out the best way to execute an idea (and help introduce me to new ideas, such as, but not limited to the Kitagawa decomposition if it was a better method) and come up with ideas on how to explain results. It also helped with finding data sources, create the references, and guided me through through Github when I ran into errors. Finally, it used to calculate the word count of the report. All other non-code was written by me. </span>
+<span id="cb37-2336"><a href="#cb37-2336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-2337"><a href="#cb37-2337" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb37-2338"><a href="#cb37-2338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-2339"><a href="#cb37-2339" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb37-2340"><a href="#cb37-2340" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;p class=&quot;sign-off&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201.5c3.2%202.6%204.7%206.3%204.5%2011L15%2016H9l-1.5-3.5C7.3%207.8%208.8%204.1%2012%201.5z%22%20fill%3D%22%23a3450a%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.6%22%20r%3D%221.9%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M9%2016l-3.2%203.2.4-4.8L8%2012.4zM15%2016l3.2%203.2-.4-4.8L16%2012.4z%22%20fill%3D%22%23e17b39%22/%3E%3Cpath%20d%3D%22M10.4%2017h3.2L12%2022z%22%20fill%3D%22%23e17b39%22/%3E%3C/svg%3E&quot;&gt;End of mission · Thanks for flying with Team Rocket&lt;img alt=&quot;&quot; src=&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%201.5c3.2%202.6%204.7%206.3%204.5%2011L15%2016H9l-1.5-3.5C7.3%207.8%208.8%204.1%2012%201.5z%22%20fill%3D%22%23a3450a%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.6%22%20r%3D%221.9%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M9%2016l-3.2%203.2.4-4.8L8%2012.4zM15%2016l3.2%203.2-.4-4.8L16%2012.4z%22%20fill%3D%22%23e17b39%22/%3E%3Cpath%20d%3D%22M10.4%2017h3.2L12%2022z%22%20fill%3D%22%23e17b39%22/%3E%3C/svg%3E&quot;&gt;&lt;/p&gt;</span></span>
+<span id="cb37-2341"><a href="#cb37-2341" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -389,7 +389,7 @@ style_table <- function(tbl) {
 
 ## Data Acquisition - GCAT
 
-GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us *where* a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.
+GCAT lists every orbital launch attempt since 1957. I will use its launch list, rocket table and organization table. GCAT gives us where a rocket failed, but not whether a launch was commercial or government. That information will be supplemented from LL2. The functions below will transform the launch list into a flight history with a running count of earlier flights.
 
 ```{r}
 #| label: fn-gcat
@@ -2235,6 +2235,8 @@ This also fits my teammates' findings: Nastassjia's newcomer result shows the sa
 
 # Data Sources and References {.unnumbered}
 
+::: {.callout-note title="Show all data sources and references" collapse="true"}
+
 - Aerospace Corporation. Launch vehicle mission success predictions, based on M. Moore, *Launch Vehicle Mission Success* (TOR-2019-01315). <https://aerospace.org/node/26526/printable/print>
 - Axios (2023, March 28). Launching rockets isn't enough for space companies. <https://www.axios.com/2023/03/28/rocket-launch-companies>
 - Discover Magazine. The how and why of rockets' staging. <https://discovermagazine.com/the-sciences/the-how-and-why-of-rockets-staging>
@@ -2253,6 +2255,8 @@ This also fits my teammates' findings: Nastassjia's newcomer result shows the sa
 - Wikipedia contributors. *Survivorship bias*. <https://en.wikipedia.org/wiki/Survivorship_bias>
 - Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158), 209–212. <https://www.jstor.org/stable/2276774>
 - Wright, T. P. (1936). Factors affecting the cost of airplanes. *Journal of the Aeronautical Sciences*, 3(4), 122–128. doi:10.2514/8.155
+
+:::
 
 ::: {.callout-note title="AI Usage Statement" collapse="true"}
 
